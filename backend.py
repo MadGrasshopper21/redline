@@ -27,7 +27,7 @@ def read(path, default=""):
 
 def clean_env():
     """Environment for other programs, without the libraries bundled in the AppImage."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("QTWEBENGINE")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("QTWEBENGINE", "_PYI"))}
     if getattr(sys, "frozen", False):
         for k in ("LD_LIBRARY_PATH", "QT_PLUGIN_PATH", "QML2_IMPORT_PATH", "QML_IMPORT_PATH", "APPDIR", "APPIMAGE", "ARGV0", "OWD"):
             env.pop(k, None)
@@ -733,6 +733,7 @@ def open_tool(name):
     return True
 
 
-API = {f.__name__: f for f in (settings, save_settings, games, sessions, delete_session, launch, toggle, tuning, apply_tuning, confirm_tuning,
+API = {f.__name__: f for f in (settings, games, sessions, delete_session, launch, toggle, tuning, apply_tuning, confirm_tuning,
                                profiles, create_profile, delete_profile, set_profile, assign_profile, set_cpu, metrics, specs, updates,
                                run_update, open_tool)}
+API["save_settings"] = lambda changes: save_settings(**changes)    # the page sends one object
