@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Redline
+Comment=Games, FPS history, GPU tuning, specs and updates
+Exec=redline
+Icon=redline
+Categories=System;
+StartupWMClass=redline

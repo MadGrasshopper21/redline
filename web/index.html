@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file: qrc:; style-src file: 'unsafe-inline'; img-src file: data:">
+<title>Redline</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" alt=""><b>Redline</b></div>
+  <nav id="tabs" aria-label="Main"></nav>
+  <input id="search" type="search" placeholder="Search games" aria-label="Search games">
+  <button id="gear" class="icon" aria-label="Settings" title="Settings"></button>
+</header>
+<nav id="sub" aria-label="Section"></nav>
+<main id="page" tabindex="-1"></main>
+<div id="toasts" role="status"></div>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
